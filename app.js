@@ -199,6 +199,17 @@ try {
     renderProducts($('#searchInput').value);
   }));
 
+  // When the Zeno backend is serving the site, load the live catalogue.
+  fetch('/api/products', { headers: { Accept: 'application/json' } })
+    .then((res) => (res.ok && (res.headers.get('content-type') || '').includes('application/json') ? res.json() : null))
+    .then((data) => {
+      if (!data || !Array.isArray(data.products) || !data.products.length) return;
+      products.length = 0;
+      products.push(...data.products);
+      renderProducts($('#searchInput').value);
+    })
+    .catch(() => {});
+
   $('#searchInput').addEventListener('input', (e) => renderProducts(e.target.value));
 
   $('#menuPrev').addEventListener('click', () => menuTrack.scrollBy({ left: -300, behavior: 'smooth' }));

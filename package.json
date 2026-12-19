@@ -1,0 +1,12 @@
+{
+  "name": "zeno-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zeno smoothie site with 3D menu, admin panel and Node backend",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
