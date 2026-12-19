@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: zeno-dashboard
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: echo "No build step required"
+    startCommand: node server/server.js
+    healthCheckPath: /api/products
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ADMIN_PASSWORD
+        sync: false

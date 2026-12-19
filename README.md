@@ -45,4 +45,12 @@ Opening `index.html` directly (or on GitHub Pages) still works: the site uses `d
 
 ## Deployment
 
-GitHub Pages serves the static site only. The backend needs a Node host (Render, Railway, Fly.io and similar). Deploy the repository there, set `ADMIN_PASSWORD`, and open the site from that URL so the frontend can reach `/api/products`.
+GitHub Pages serves the static site only. The backend needs a Node host (Render, Railway, Fly.io and similar).
+
+### Render
+
+`render.yaml` is included. On Render: **New → Blueprint → connect this repository**. Render creates a free web service running `node server/server.js`.
+
+Then set the admin passcode in the Render dashboard: **Service → Environment → `ADMIN_PASSWORD`** (marked `sync: false`, so it is never stored in the repository). Deploy and open the service URL.
+
+Note: on Render's free plan the disk is ephemeral, so `server/data/products.json` resets on redeploy or restart. For permanent storage attach a disk (paid plans) or use a database.
