@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f1e8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'" />
+  <title>Zeno Admin — Menu manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-page">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Zeno home">
+      <span class="brand__badge">Z</span>
+      <span class="brand__name">zeno</span>
+    </a>
+    <a class="btn btn--ghost" href="index.html">View site</a>
+  </header>
+
+  <main class="admin">
+    <section class="admin__gate" id="gate">
+      <p class="kicker">Admin access</p>
+      <h1>Menu manager</h1>
+      <p class="admin__lead">Enter the admin passcode to edit smoothies, bowls, cookies and merchandise.</p>
+      <form id="gateForm" class="admin__gate-form">
+        <input type="password" id="passcode" placeholder="Passcode" autocomplete="current-password" maxlength="64" aria-label="Admin passcode" />
+        <button class="btn btn--dark" type="submit">Unlock</button>
+      </form>
+      <p class="admin__status" id="gateStatus" role="status" aria-live="polite"></p>
+      <p class="admin__note">Demo admin — runs in this browser only. Default passcode: <code>zeno-admin</code></p>
+    </section>
+
+    <section class="admin__panel" id="panel" hidden>
+      <div class="admin__bar">
+        <div>
+          <p class="kicker">Admin</p>
+          <h1>Menu manager</h1>
+        </div>
+        <div class="admin__actions">
+          <button class="btn btn--dark" id="saveBtn">Save changes</button>
+          <button class="btn btn--ghost" id="exportBtn">Export JSON</button>
+          <button class="btn btn--ghost" id="resetBtn">Reset defaults</button>
+        </div>
+      </div>
+      <p class="admin__note">Edits are saved in this browser (localStorage) and show on the site in the same browser. Connect a backend for real multi-user admin.</p>
+      <p class="admin__status" id="saveStatus" role="status" aria-live="polite"></p>
+      <div class="admin__editor" id="editor"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

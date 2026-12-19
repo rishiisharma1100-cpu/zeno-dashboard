@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f1e8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+  <title>Zeno — Smoothies, Rewards & Good Moods</title>
+  <meta name="description" content="Zeno makes fresh smoothies and rewards every sip. Order ahead, earn sips, find a store." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announce">
+    <span>Free delivery above ₹499</span>
+    <span aria-hidden="true">✦</span>
+    <span>New: Berry Dream is here</span>
+    <span aria-hidden="true">✦</span>
+    <span>Earn sips on every order</span>
+  </div>
+
+  <!-- Header -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="Zeno home">
+      <span class="brand__badge">Z</span>
+      <span class="brand__name">zeno</span>
+    </a>
+
+    <nav class="topnav" id="topnav" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#menu">Order</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#stores">Stores</a>
+      <a href="#gifting">Gifting</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <div class="search" id="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
+        <input id="searchInput" type="search" placeholder="Looking for something specific?" aria-label="Search the menu" />
+      </div>
+      <button class="icon-btn bag" id="bagBtn" aria-label="Your bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+        <span class="bag__count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn profile" id="profileBtn" aria-label="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.8 20a7.4 7.4 0 0 1 14.4 0"></path></svg>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Welcome / sign in -->
+    <section class="welcome" id="rewards">
+      <div class="welcome__copy">
+        <p class="kicker">Zeno Rewards</p>
+        <h1>Welcome to Zeno</h1>
+        <h2>Sign in to earn sips on every order</h2>
+        <p class="welcome__sub">Every ₹100 you spend brings you closer to a free smoothie. Join now and get 50 bonus sips.</p>
+        <button class="btn btn--dark" id="signinBtn">Know more</button>
+      </div>
+      <div class="welcome__art" aria-hidden="true">
+        <div class="star-orbit"><span class="star s1">✦</span><span class="star s2">✦</span><span class="star s3">✦</span></div>
+        <div class="welcome__cup">
+          <span class="welcome__cup-liquid"></span>
+          <span class="welcome__cup-dome"></span>
+          <span class="welcome__straw"></span>
+          <span class="welcome__cup-label">Z</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo carousel -->
+    <section class="promos" aria-label="Offers">
+      <div class="promos__viewport">
+        <div class="promos__track" id="promoTrack">
+          <article class="promo promo--green">
+            <div class="promo__body">
+              <p class="promo__tag">Subscription</p>
+              <h3>Sip your favourites for less</h3>
+              <p>Zeno Subscription is back. One smoothie a day, every day of the week. T&amp;C apply.</p>
+              <button class="btn btn--light" data-toast="Subscription details coming soon">Know more</button>
+            </div>
+            <div class="promo__art promo__art--sub" aria-hidden="true">🥤</div>
+          </article>
+          <article class="promo promo--cream">
+            <div class="promo__body">
+              <p class="promo__tag">Celebrations</p>
+              <h3>Birthdays at Zeno</h3>
+              <p>We turn your special day into an unforgettable smoothie party at your favourite Zeno bar.</p>
+              <button class="btn btn--dark" data-toast="Birthday bookings open soon">Know more</button>
+            </div>
+            <div class="promo__art promo__art--party" aria-hidden="true">🎉</div>
+          </article>
+          <article class="promo promo--berry">
+            <div class="promo__body">
+              <p class="promo__tag">New</p>
+              <h3>Berry Dream is here</h3>
+              <p>Deep berries, midnight blend. The flavour everyone is swiping right for.</p>
+              <button class="btn btn--light" data-toast="Berry Dream added to the menu">Know more</button>
+            </div>
+            <div class="promo__art promo__art--berry" aria-hidden="true">🫐</div>
+          </article>
+        </div>
+      </div>
+      <div class="promos__dots" id="promoDots" role="tablist" aria-label="Offers"></div>
+      <button class="slide-btn slide-btn--prev" id="promoPrev" aria-label="Previous offer">←</button>
+      <button class="slide-btn slide-btn--next" id="promoNext" aria-label="Next offer">→</button>
+    </section>
+
+    <!-- Curations -->
+    <section class="curations" aria-label="Browse">
+      <h2 class="section-title">Handcrafted curations</h2>
+      <div class="curations__row">
+        <a class="curation" href="#menu"><span class="curation__circle curation__circle--1">★</span><span>Bestseller</span></a>
+        <a class="curation" href="#menu" data-filter="Smoothie"><span class="curation__circle curation__circle--2">🥤</span><span>Smoothies</span></a>
+        <a class="curation" href="#menu" data-filter="Bowl"><span class="curation__circle curation__circle--3">🥣</span><span>Bowls</span></a>
+        <a class="curation" href="#menu" data-filter="Merchandise"><span class="curation__circle curation__circle--4">🛍️</span><span>Merchandise</span></a>
+        <a class="curation" href="#menu" data-filter="At Home"><span class="curation__circle curation__circle--5">🏠</span><span>At Home</span></a>
+        <a class="curation" href="#menu" data-filter="Cookie"><span class="curation__circle curation__circle--6">🍪</span><span>Cookies &amp; Bakes</span></a>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu" id="menu" aria-label="Menu">
+      <div class="menu__head">
+        <h2 class="section-title">Recommended</h2>
+        <div class="menu__controls">
+          <button class="slide-btn" id="menuPrev" aria-label="Previous drinks">←</button>
+          <button class="slide-btn" id="menuNext" aria-label="Next drinks">→</button>
+        </div>
+      </div>
+      <div class="menu__track" id="menuTrack"></div>
+    </section>
+
+    <!-- Store location -->
+    <section class="stores" id="stores" aria-label="Find a store">
+      <div class="stores__head">
+        <h2 class="section-title">Find your Zeno bar</h2>
+        <p class="stores__sub">Freshly blended, made to order. Walk in or order ahead from the app.</p>
+      </div>
+      <div class="stores__grid">
+        <article class="store-card">
+          <p class="kicker">Our store</p>
+          <h3>Zeno Smoothie Bar</h3>
+          <address class="store-card__addr" id="storeAddress">
+            Soni Boys Hostel<br />
+            Bhopal, Madhya Pradesh, India
+          </address>
+          <ul class="store-card__meta">
+            <li><span>Hours</span> Open daily · 10:00 am – 11:00 pm</li>
+            <li><span>Pickup</span> Ready in 8–10 minutes</li>
+            <li><span>Delivery</span> Within 5 km</li>
+          </ul>
+          <div class="store-card__actions">
+            <a class="btn btn--dark" id="directionsBtn" href="https://www.google.com/maps/search/?api=1&amp;query=Soni+Boys+Hostel%2C+Bhopal%2C+Madhya+Pradesh" target="_blank" rel="noopener noreferrer">Get directions</a>
+            <button class="btn btn--ghost" data-toast="Call the store to place a pickup order">Call store</button>
+          </div>
+        </article>
+        <div class="map">
+          <iframe
+            id="storeMap"
+            title="Map to Soni Boys Hostel"
+            src="https://maps.google.com/maps?q=Soni+Boys+Hostel,+Bhopal,+Madhya+Pradesh&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <article class="hostel-card">
+        <div class="hostel" role="img" aria-label="3D model of Soni Boys Hostel">
+          <div class="hostel__building">
+            <div class="hostel__face hostel__front">
+              <div class="hostel__sign">SONI BOYS HOSTEL</div>
+              <div class="hostel__windows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="hostel__door"></div>
+            </div>
+            <div class="hostel__face hostel__side"></div>
+            <div class="hostel__face hostel__roof"></div>
+          </div>
+          <div class="hostel__ground"></div>
+        </div>
+        <div class="hostel-card__body">
+          <p class="kicker">3D preview</p>
+          <h3>Soni Boys Hostel</h3>
+          <p class="hostel-card__text">You'll find the Zeno bar at Soni Boys Hostel. Hover the building to spin it around.</p>
+          <ul class="store-card__meta">
+            <li><span>Open</span> 10:00 am – 11:00 pm, all days</li>
+            <li><span>Pickup</span> Ready in 8–10 minutes</li>
+            <li><span>Map</span> Live location on the right</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Discover -->
+    <section class="discover" id="discover" aria-label="Discover">
+      <h2 class="section-title">Learn more about the world of smoothies!</h2>
+      <article class="discover__card">
+        <div class="discover__art" aria-hidden="true">
+          <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+          <span class="discover__glass"></span>
+        </div>
+        <div class="discover__body">
+          <p class="kicker">Blend Culture</p>
+          <h3>Art &amp; science of blending</h3>
+          <p>Master the perfect blend with Zeno. Learn how fruit, ice and texture come together for a smoother sip.</p>
+          <button class="btn btn--dark" data-toast="Blend guide coming soon">Learn more</button>
+        </div>
+      </article>
+    </section>
+
+    <p class="fineprint">
+      An average active adult requires 2,000 kcal energy per day, however, calorie needs may vary.
+      Images are for representation purpose only. Nutrition values are approximate per serving.
+      Allergen information is listed on each product. Zeno is a demo brand for this prototype.
+    </p>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="gifting">
+    <div class="footer__brand">
+      <span class="brand__badge brand__badge--lg">Z</span>
+      <span class="brand__name">zeno</span>
+    </div>
+    <div class="footer__cols">
+      <div>
+        <h4>About us</h4>
+        <ul><li><a href="#">Our heritage</a></li><li><a href="#">Zeno house</a></li><li><a href="#">Our company</a></li></ul>
+      </div>
+      <div>
+        <h4>Responsibility</h4>
+        <ul><li><a href="#">Community</a></li><li><a href="#">Ethical sourcing</a></li><li><a href="#">Planet first</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul><li><a href="#">Disclaimer</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Cookie policy</a></li></ul>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul><li><a href="#">FAQs</a></li><li><a href="#">Customer service</a></li><li><a href="#">Gift cards</a></li><li><a href="#">Zeno rewards</a></li></ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">fb</a><a href="#" aria-label="X">x</a>
+      </div>
+      <div class="footer__stores">
+        <a href="#" class="store-badge">App Store</a>
+        <a href="#" class="store-badge">Google Play</a>
+      </div>
+      <p>© <span id="year"></span> Zeno Blends Pvt. Ltd. All rights reserved. · <a href="admin.html">Admin</a></p>
+    </div>
+  </footer>
+
+  <!-- Sign-in modal -->
+  <div class="modal" id="signinModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
+      <button class="modal__close" data-close aria-label="Close">×</button>
+      <div class="modal__badge">Z</div>
+      <h3 id="signinTitle">Join Zeno Rewards</h3>
+      <p>Earn a sip for every ₹100. Your first smoothie is on us after you join.</p>
+      <form id="signinForm" novalidate>
+        <label>Email<input type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required /></label>
+        <label>Password<input type="password" name="password" placeholder="••••••••" autocomplete="current-password" maxlength="128" required /></label>
+        <button class="btn btn--dark" type="submit">Sign in</button>
+        <p class="modal__status" id="signinStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product detail modal -->
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-product></div>
+    <div class="modal__panel modal__panel--wide" role="dialog" aria-modal="true" aria-labelledby="productTitle">
+      <button class="modal__close" data-close-product aria-label="Close">×</button>
+      <div class="product-detail" id="productDetail"></div>
+    </div>
+  </div>
+
+  <!-- Bag drawer -->
+  <aside class="bag-panel" id="bagPanel" aria-hidden="true" aria-label="Your bag">
+    <div class="bag-panel__head"><h3>Your bag</h3><button class="modal__close" id="bagClose" aria-label="Close bag">×</button></div>
+    <ul class="bag-panel__list" id="bagList"></ul>
+    <div class="bag-panel__foot"><span>Total</span><strong id="bagTotal">₹0</strong></div>
+    <button class="btn btn--dark bag-panel__checkout" id="checkoutBtn">Checkout</button>
+    <p class="bag-panel__note">This demo stores your bag in this browser only.</p>
+  </aside>
+
+  <!-- Cookie banner -->
+  <div class="cookies" id="cookies">
+    <p><strong>We value your privacy.</strong> We use cookies to enhance your experience, serve personalised offers and analyse traffic. See our <a href="#">Cookie Policy</a>.</p>
+    <div class="cookies__actions">
+      <button class="btn btn--ghost" id="rejectCookies">Reject optional cookies</button>
+      <button class="btn btn--dark" id="acceptCookies">Accept all</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
